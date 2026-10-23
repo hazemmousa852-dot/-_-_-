@@ -3521,7 +3521,9 @@
     }
 
     function levelByScore(){
-      const p = state.questions.length ? Math.round((state.correct / Math.max(1,state.index || 1))*100) : 0;
+      const answered = state.index + (state.locked ? 1 : 0);
+      if (answered < 10) return 'التقييم بعد 10 إجابات على الأقل';
+      const p = Math.round((state.correct / Math.max(1,answered))*100);
       if(p>=90) return 'أسطورة قانون العمل';
       if(p>=75) return 'خبير موارد بشرية';
       if(p>=55) return 'موظف واعي';
@@ -3733,7 +3735,7 @@
       const m = ref.match(/المادة\s+(\d+)/);
       if(!m) return '';
       const n = m[1];
-      const url = `https://elgafna.legal/?s=%D8%A7%D9%84%D9%85%D8%A7%D8%AF%D8%A9+${n}`;
+      const url = `https://hazemmousa852-dot.github.io/marjaak-alqanuni/article.html?law=labor-14-2025&article=${n}`;
       return ` <a class="law-link" href="${url}" target="_blank" rel="noopener">📖 اقرأ المادة ${n} كاملة</a>`;
     }
 
